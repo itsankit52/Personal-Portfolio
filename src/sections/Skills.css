@@ -1,0 +1,88 @@
+/* ── Skills — Infinite Marquee ───────────────────────────────── */
+.skills-section { overflow: hidden; }
+
+.sk-marquee-wrapper {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Edge fade masks */
+.sk-marquee-outer {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    black 12%,
+    black 88%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    black 12%,
+    black 88%,
+    transparent 100%
+  );
+}
+
+/* Scrolling track */
+.sk-marquee-track {
+  display: flex;
+  gap: 1rem;
+  width: max-content;
+  animation: marqueeLeft 32s linear infinite;
+}
+.sk-marquee-reverse {
+  animation: marqueeRight 36s linear infinite;
+}
+
+@keyframes marqueeLeft  { from { transform: translateX(0); }     to { transform: translateX(-33.333%); } }
+@keyframes marqueeRight { from { transform: translateX(-33.333%); } to { transform: translateX(0); } }
+
+/* Pause on hover */
+.sk-marquee-outer:hover .sk-marquee-track { animation-play-state: paused; }
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  .sk-marquee-track, .sk-marquee-reverse { animation: none; }
+}
+
+/* ── Skill badge ─────────────────────────────────────────────── */
+.sk-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 1.15rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  white-space: nowrap;
+  cursor: default;
+  transition: border-color 0.25s var(--ease), background 0.25s var(--ease);
+  user-select: none;
+  flex-shrink: 0;
+}
+.sk-badge:hover {
+  border-color: rgba(0, 217, 255, 0.3);
+  background: var(--bg-card-hover);
+}
+
+.sk-badge-icon {
+  width: 26px; height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.sk-badge-icon img { width: 100%; height: 100%; object-fit: contain; }
+.sk-badge-icon i   { font-size: 1.1rem; }
+
+.sk-badge-label {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: color 0.2s;
+}
+.sk-badge:hover .sk-badge-label { color: var(--text-primary); }

@@ -1,0 +1,299 @@
+/* ── Projects — Bento Grid ───────────────────────────────────── */
+.proj-bento {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ── Shared card shell ───────────────────────────────────────── */
+.proj-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+  overflow: hidden;
+  position: relative;
+}
+.proj-card:hover {
+  border-color: rgba(0, 217, 255, 0.2);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+}
+
+/* ── Featured card ───────────────────────────────────────────── */
+.proj-featured-inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  padding: 2.5rem;
+}
+@media (min-width: 900px) {
+  .proj-featured-inner { grid-template-columns: 1.1fr 0.9fr; align-items: center; }
+}
+
+.proj-featured-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--cyan);
+  margin-bottom: 0.75rem;
+}
+.proj-featured-tag i { font-size: 0.65rem; }
+
+.proj-featured-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin-bottom: 0.35rem;
+}
+.proj-featured-subtitle {
+  font-size: 0.9rem;
+  color: var(--cyan);
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+.proj-featured-desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.75;
+  margin-bottom: 1.25rem;
+}
+
+.proj-features {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-bottom: 1.5rem;
+}
+.proj-features li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+.proj-features i { color: var(--cyan); font-size: 0.72rem; flex-shrink: 0; }
+
+/* Diagram panel */
+.proj-featured-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.proj-featured-diagram {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+}
+.proj-diagram-node {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.9rem;
+  background: rgba(0, 217, 255, 0.04);
+  border: 1px solid rgba(0, 217, 255, 0.12);
+  border-radius: var(--radius-md);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  animation: nodeIn 0.5s both;
+  transition: border-color 0.25s, background 0.25s;
+}
+.proj-diagram-node:hover {
+  border-color: rgba(0, 217, 255, 0.3);
+  background: rgba(0, 217, 255, 0.08);
+  color: var(--text-primary);
+}
+.proj-diagram-index {
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  color: var(--cyan);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
+}
+@keyframes nodeIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: none; } }
+
+/* ── Regular grid ────────────────────────────────────────────── */
+.proj-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+@media (min-width: 640px)  { .proj-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .proj-grid { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; } }
+
+.proj-regular { display: flex; flex-direction: column; padding: 1.75rem; }
+
+.proj-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+.proj-folder-icon {
+  font-size: 1.8rem;
+  color: var(--cyan);
+  opacity: 0.8;
+  transition: transform 0.3s var(--ease);
+}
+.proj-card:hover .proj-folder-icon { transform: rotate(-8deg) scale(1.08); }
+
+.proj-card-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.6rem;
+  letter-spacing: -0.01em;
+}
+.proj-card-desc {
+  font-size: 0.855rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 1.25rem;
+  flex: 1;
+}
+
+/* ── Shared ──────────────────────────────────────────────────── */
+.proj-tech-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1.25rem;
+}
+.proj-tech-badge {
+  font-size: 0.68rem;
+  padding: 0.3rem 0.65rem;
+  background: rgba(139, 92, 246, 0.1);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  border-radius: var(--radius-full);
+  color: #c4b5fd;
+  font-weight: 500;
+  transition: background 0.2s, border-color 0.2s;
+}
+.proj-tech-badge:hover {
+  background: rgba(139, 92, 246, 0.2);
+  border-color: rgba(139, 92, 246, 0.4);
+}
+.proj-tech-more {
+  font-size: 0.68rem;
+  padding: 0.3rem 0.65rem;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  color: var(--text-muted);
+}
+
+.proj-links {
+  display: flex;
+  gap: 0.6rem;
+}
+.proj-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--cyan);
+  padding: 0.45rem 0.85rem;
+  border: 1px solid rgba(0, 217, 255, 0.25);
+  border-radius: var(--radius-full);
+  transition: background 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+.proj-link:hover {
+  background: var(--cyan-dim);
+  border-color: var(--cyan);
+  transform: translateY(-1px);
+}
+
+/* ── Clickable card affordance ───────────────────────────────── */
+.proj-clickable {
+  cursor: pointer;
+  /* Slightly stronger hover lift for clickable cards */
+  transition:
+    border-color  0.3s var(--ease),
+    box-shadow    0.3s var(--ease),
+    transform     0.3s var(--ease);
+}
+.proj-clickable:hover {
+  transform: translateY(-4px);
+}
+.proj-clickable:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+/* ── Card footer — "View Details" hint ───────────────────────── */
+.proj-card-footer {
+  margin-top: auto;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+.proj-details-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.3px;
+  transition: color 0.2s var(--ease), gap 0.2s var(--ease);
+}
+.proj-clickable:hover .proj-details-hint {
+  color: var(--cyan);
+  gap: 0.6rem;
+}
+.proj-details-hint i {
+  font-size: 0.65rem;
+  transition: transform 0.2s var(--ease);
+}
+.proj-clickable:hover .proj-details-hint i {
+  transform: translateX(3px);
+}
+
+/* ── Featured card actions row ───────────────────────────────── */
+.proj-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+/* "Details" button on featured card */
+.proj-details-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: transparent;
+  cursor: pointer;
+  transition: color 0.2s var(--ease), border-color 0.2s var(--ease), background 0.2s var(--ease);
+}
+.proj-details-btn:hover {
+  color: var(--cyan);
+  border-color: rgba(0, 217, 255, 0.3);
+  background: var(--cyan-dim);
+}
+.proj-details-btn:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+.proj-details-btn i {
+  font-size: 0.68rem;
+  transition: transform 0.2s var(--ease);
+}
+.proj-details-btn:hover i { transform: translateX(2px); }

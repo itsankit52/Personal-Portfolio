@@ -1,0 +1,132 @@
+/* ── About Section ───────────────────────────────────────────── */
+.about-section { overflow: hidden; }
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+@media (min-width: 1024px) {
+  .about-grid { grid-template-columns: 1.1fr 0.9fr; gap: 5rem; }
+}
+
+/* Content */
+.about-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin: 1.5rem 0 2rem;
+  font-size: 0.975rem;
+}
+.about-highlight {
+  color: var(--cyan);
+  font-weight: 600;
+}
+
+/* Facts */
+.about-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+.about-fact {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  transition: border-color 0.25s var(--ease), background 0.25s var(--ease);
+}
+.about-fact:hover {
+  border-color: rgba(0, 217, 255, 0.2);
+  background: var(--bg-card-hover);
+}
+.about-fact > i {
+  width: 34px; height: 34px;
+  border-radius: var(--radius-sm);
+  background: var(--cyan-dim);
+  color: var(--cyan);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+.about-fact div        { display: flex; flex-direction: column; gap: 0.15rem; }
+.fact-label            { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); }
+.fact-value            { font-size: 0.875rem; font-weight: 600; color: var(--text-primary); }
+
+/* Visual card */
+.about-visual-col { display: flex; justify-content: center; }
+.about-card {
+  width: 100%;
+  max-width: 340px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 1.75rem;
+  text-align: center;
+  position: relative;
+  transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+.about-card:hover {
+  border-color: rgba(0, 217, 255, 0.2);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+}
+
+/* Image */
+.about-img-wrapper {
+  position: relative;
+  width: 140px; height: 140px;
+  margin: 0 auto 1.25rem;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid rgba(0, 217, 255, 0.3);
+}
+.about-img-wrapper img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* Status */
+.about-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.9rem;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  color: #10b981;
+  margin-bottom: 1.25rem;
+}
+.about-status-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #10b981;
+  animation: badgePulse 2s ease-in-out infinite;
+}
+
+/* Pills */
+.about-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  justify-content: center;
+}
+.about-pill {
+  font-size: 0.7rem;
+  padding: 0.3rem 0.7rem;
+  background: var(--cyan-dim);
+  border: 1px solid rgba(0, 217, 255, 0.2);
+  border-radius: var(--radius-full);
+  color: var(--cyan);
+  font-weight: 500;
+}

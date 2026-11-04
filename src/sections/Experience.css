@@ -1,0 +1,159 @@
+/* ── Experience / Education ──────────────────────────────────── */
+.exp-timeline {
+  position: relative;
+  max-width: 760px;
+  margin: 0 auto 4rem;
+  padding-left: 1.5rem;
+}
+@media (min-width: 768px) { .exp-timeline { padding-left: 2rem; } }
+
+/* Vertical line */
+.exp-timeline::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 8px; bottom: 8px;
+  width: 1px;
+  background: linear-gradient(180deg, var(--cyan) 0%, transparent 100%);
+  opacity: 0.4;
+}
+
+/* Card */
+.exp-card {
+  position: relative;
+  padding-left: 2rem;
+  margin-bottom: 1.5rem;
+}
+.exp-card:last-child { margin-bottom: 0; }
+
+.exp-marker {
+  position: absolute;
+  left: -8px; top: 14px;
+  width: 16px; height: 16px;
+  background: var(--bg-base);
+  border: 1.5px solid var(--cyan);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+.exp-marker-dot {
+  width: 5px; height: 5px;
+  background: var(--cyan);
+  border-radius: 50%;
+}
+.exp-card:hover .exp-marker {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 4px rgba(0, 217, 255, 0.08);
+}
+
+.exp-card-inner {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease), transform 0.25s var(--ease);
+}
+.exp-card:hover .exp-card-inner {
+  border-color: rgba(0, 217, 255, 0.2);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  transform: translateX(4px);
+}
+
+.exp-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.5rem;
+  flex-wrap: wrap;
+}
+.exp-period {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--cyan);
+  font-family: var(--font-display);
+}
+.exp-badge {
+  padding: 0.15rem 0.55rem;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  border-radius: var(--radius-full);
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: #10b981;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.exp-title       { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.2rem; }
+.exp-institution { font-size: 0.82rem; color: var(--purple); font-weight: 500; margin-bottom: 0.65rem; }
+.exp-desc        { font-size: 0.855rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 0.85rem; }
+
+.exp-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.exp-tag {
+  font-size: 0.68rem;
+  padding: 0.25rem 0.6rem;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* Coding profiles */
+.exp-profiles { text-align: center; }
+.exp-profiles-title {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 1.25rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+.exp-profiles-grid {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.exp-profile-card {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: color 0.25s var(--ease), border-color 0.25s var(--ease),
+              transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+.exp-profile-card:hover {
+  border-color: rgba(0, 217, 255, 0.3);
+  color: var(--text-primary);
+  transform: translateY(-3px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+.exp-profile-icon {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--cyan-dim);
+  color: var(--cyan);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+.exp-profile-arrow {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  transition: transform 0.2s, color 0.2s;
+}
+.exp-profile-card:hover .exp-profile-arrow { color: var(--cyan); transform: translateX(3px); }
