@@ -297,3 +297,9 @@
   transition: transform 0.2s var(--ease);
 }
 .proj-details-btn:hover i { transform: translateX(2px); }
+
+/* ── Equal-height cards through the Reveal + Tilt wrappers ──── */
+.proj-grid > * { height: 100%; }
+.proj-grid > * > * { height: 100%; }
+.proj-grid > * > * > * { height: 100%; }
+.proj-grid .proj-card { height: 100%; }

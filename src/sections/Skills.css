@@ -86,3 +86,15 @@
   transition: color 0.2s;
 }
 .sk-badge:hover .sk-badge-label { color: var(--text-primary); }
+
+/* ── 3D constellation canvas ──────────────────────────────────── */
+.skills-3d {
+  width: 100%;
+  max-width: 520px;
+  height: 340px;
+  margin: 0 auto 3rem;
+  pointer-events: none;
+}
+@media (max-width: 768px) {
+  .skills-3d { height: 240px; margin-bottom: 2.5rem; }
+}

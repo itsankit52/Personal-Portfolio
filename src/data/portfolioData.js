@@ -29,9 +29,7 @@ export const navLinks = [
 /* ── Hero ───────────────────────────────────────────────────── */
 export const heroRoles = [
   'Full Stack Developer',
-  'AI Engineer',
   'Problem Solver',
-  'MERN Stack Developer',
 ];
 
 export const heroSocials = [

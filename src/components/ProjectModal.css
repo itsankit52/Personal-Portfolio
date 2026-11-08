@@ -15,7 +15,6 @@
   align-items: flex-end;
   justify-content: center;
   padding: 0;
-  animation: pmBackdropIn 0.25s var(--ease) both;
 }
 
 @media (min-width: 640px) {
@@ -23,11 +22,6 @@
     align-items: center;
     padding: 1.5rem;
   }
-}
-
-@keyframes pmBackdropIn {
-  from { opacity: 0; }
-  to   { opacity: 1; }
 }
 
 /* ── Panel ─────────────────────────────────────────────────── */
@@ -44,8 +38,6 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  animation: pmPanelIn 0.3s var(--ease) both;
-
   /* Top accent line using the project colour */
   box-shadow: 0 -8px 60px rgba(0, 0, 0, 0.5);
 }

@@ -301,3 +301,49 @@ ul { list-style: none; }
   .ambient-blob-1 { width: 240px; height: 240px; }
   .ambient-blob-2 { width: 200px; height: 200px; }
 }
+
+/* ── reveal-wrap and hero animations are below ────────────── */
+
+/* ── Reveal wrapper (replaces framer-motion scroll reveals) ─── */
+.reveal-wrap {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+  /* transition-delay is set inline by the Reveal component */
+}
+.reveal-wrap.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Keep Reveal flex-friendly when used as a direct grid/flex child */
+.reveal-wrap > * { width: 100%; }
+
+/* ── Hero entrance animations ─────────────────────────────── */
+@keyframes heroFadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero-anim {
+  opacity: 0;
+  animation: heroFadeUp 0.75s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+.hero-anim-1 { animation-delay: 0.15s; }
+.hero-anim-2 { animation-delay: 0.28s; }
+.hero-anim-3 { animation-delay: 0.40s; }
+.hero-anim-4 { animation-delay: 0.52s; }
+.hero-anim-5 { animation-delay: 0.64s; }
+
+/* ── Reveal wrapper grid/flex compatibility ───────────────── */
+/* When a Reveal wrapper is a direct grid or flex child,
+   make it stretch to fill its cell properly */
+.about-grid > .reveal-wrap,
+.proj-grid  > .reveal-wrap {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.proj-grid > .reveal-wrap > * {
+  flex: 1;
+}

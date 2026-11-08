@@ -204,3 +204,21 @@
 @media (max-width: 480px) {
   .hero-description { font-size: 0.95rem; }
 }
+
+/* ── 3D AI core backdrop ──────────────────────────────────────── */
+.hero-3d {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.9;
+  -webkit-mask-image: radial-gradient(120% 80% at 72% 45%, #000 30%, transparent 72%);
+  mask-image: radial-gradient(120% 80% at 72% 45%, #000 30%, transparent 72%);
+}
+@media (max-width: 768px) {
+  .hero-3d {
+    opacity: 0.55;
+    -webkit-mask-image: radial-gradient(120% 70% at 50% 38%, #000 28%, transparent 68%);
+    mask-image: radial-gradient(120% 70% at 50% 38%, #000 28%, transparent 68%);
+  }
+}

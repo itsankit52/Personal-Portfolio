@@ -1,6 +1,10 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, Suspense, lazy } from 'react';
 import { heroRoles, heroSocials, meta } from '../data/portfolioData';
+import { scrollToSection } from '../hooks/useLenis';
 import './Hero.css';
+
+/* Load the Three.js canvas only after mount (it needs the DOM) */
+const HeroOrb = lazy(() => import('../components/three/HeroOrb'));
 
 /* ── Typewriter ─────────────────────────────────────────────── */
 function useTypewriter(words) {
@@ -41,62 +45,62 @@ function useTypewriter(words) {
   return display;
 }
 
-/* ── AI grid decoration ─────────────────────────────────────── */
-function HeroGrid() {
-  return (
-    <div className="hero-grid-visual" aria-hidden="true">
-      {Array.from({ length: 25 }).map((_, i) => (
-        <div key={i} className="hero-grid-cell" style={{ animationDelay: `${(i * 0.12) % 3}s` }} />
-      ))}
-    </div>
-  );
-}
-
 /* ── Main Hero ──────────────────────────────────────────────── */
 export default function Hero() {
   const role = useTypewriter(heroRoles);
 
   const goto = (e, href) => {
     e.preventDefault();
-    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    scrollToSection(href);
   };
 
   return (
     <section className="hero" id="home" aria-label="Introduction">
-      <HeroGrid />
+      {/* 3D AI orb backdrop — pure Three.js, no R3F */}
+      <div className="hero-3d" aria-hidden="true">
+        <Suspense fallback={null}>
+          <HeroOrb />
+        </Suspense>
+      </div>
+
+      {/* AI grid decoration */}
+      <div className="hero-grid-visual" aria-hidden="true">
+        {Array.from({ length: 25 }).map((_, i) => (
+          <div key={i} className="hero-grid-cell" style={{ animationDelay: `${(i * 0.12) % 3}s` }} />
+        ))}
+      </div>
 
       <div className="container hero-inner">
         {/* Badge */}
-        <div className="hero-badge reveal">
+        <div className="hero-badge hero-anim hero-anim-1">
           <span className="hero-badge-dot" aria-hidden="true" />
           <span>Available for opportunities</span>
         </div>
 
         {/* Heading */}
-        <h1 className="hero-heading reveal reveal-delay-1">
+        <h1 className="hero-heading hero-anim hero-anim-2">
           <span className="hero-greeting">Hi, I'm</span>
           <span className="hero-name">Ankit Thakur</span>
         </h1>
 
         {/* Headline */}
-        <p className="hero-headline reveal reveal-delay-2">
-          Building <span className="text-gradient">Intelligent</span> Digital Experiences.
+        <p className="hero-headline hero-anim hero-anim-3">
+          Turning <span className="text-gradient">Ideas</span> Into<span className="text-gradient"> Digital</span> Experiences.
         </p>
 
         {/* Typewriter role */}
-        <div className="hero-role reveal reveal-delay-3" aria-live="polite">
+        <div className="hero-role hero-anim hero-anim-3" aria-live="polite">
           <span className="hero-role-text">{role}</span>
           <span className="hero-cursor" aria-hidden="true">|</span>
         </div>
 
         {/* Description */}
-        <p className="hero-description reveal reveal-delay-4">
-          I'm a Full Stack Developer and CSE student passionate about building scalable web applications
-          and AI-powered solutions that solve real-world problems.
+        <p className="hero-description hero-anim hero-anim-4">
+          Building for the web, exploring AI, and turning ideas into meaningful digital experiences.
         </p>
 
         {/* CTAs */}
-        <div className="hero-cta reveal reveal-delay-5">
+        <div className="hero-cta hero-anim hero-anim-5">
           <a href="#projects" className="btn btn-primary btn-lg" onClick={(e) => goto(e, '#projects')}>
             <i className="fas fa-rocket" aria-hidden="true" />
             View Projects
@@ -108,7 +112,7 @@ export default function Hero() {
         </div>
 
         {/* Socials */}
-        <div className="hero-socials reveal reveal-delay-5">
+        <div className="hero-socials hero-anim hero-anim-5">
           {heroSocials.map((s) => (
             <a
               key={s.label}

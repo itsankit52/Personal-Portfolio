@@ -1,16 +1,15 @@
+import Reveal from '../components/Reveal';
 import { education, codingProfiles } from '../data/portfolioData';
 import './Experience.css';
 
-function TimelineCard({ item, index }) {
+function TimelineCard({ item }) {
   return (
-    <div className={`exp-card reveal reveal-delay-${(index % 4) + 1}`}>
-      {/* Timeline marker */}
+    <div className="exp-card">
       <div className="exp-marker" aria-hidden="true">
         <div className="exp-marker-dot" />
       </div>
 
       <div className="exp-card-inner">
-        {/* Period + badge */}
         <div className="exp-meta">
           <span className="exp-period">{item.period}</span>
           {item.badge && <span className="exp-badge">{item.badge}</span>}
@@ -35,43 +34,51 @@ export default function Experience() {
     <section className="section exp-section" id="experience">
       <div className="container">
         <div className="section-header-centered">
-          <p className="section-eyebrow reveal">
-            <span className="section-eyebrow-line" />Journey
-          </p>
-          <h2 className="section-title reveal reveal-delay-1">
-            <span className="text-gradient">Education</span> &amp; Background
-          </h2>
+          <Reveal>
+            <p className="section-eyebrow">
+              <span className="section-eyebrow-line" />Journey
+            </p>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <h2 className="section-title">
+              <span className="text-gradient">Education</span> &amp; Background
+            </h2>
+          </Reveal>
         </div>
 
         {/* Timeline */}
         <div className="exp-timeline">
           {education.map((item, i) => (
-            <TimelineCard key={item.id} item={item} index={i} />
+            <Reveal key={item.id} delay={i * 0.08}>
+              <TimelineCard item={item} />
+            </Reveal>
           ))}
         </div>
 
         {/* Coding profiles */}
-        <div className="exp-profiles reveal">
-          <h3 className="exp-profiles-title">Competitive Programming</h3>
-          <div className="exp-profiles-grid">
-            {codingProfiles.map((p) => (
-              <a
-                key={p.label}
-                href={p.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="exp-profile-card"
-                aria-label={`View ${p.label} profile`}
-              >
-                <div className="exp-profile-icon">
-                  <i className={p.icon} aria-hidden="true" />
-                </div>
-                <span className="exp-profile-label">{p.label}</span>
-                <i className="fas fa-arrow-right exp-profile-arrow" aria-hidden="true" />
-              </a>
-            ))}
+        <Reveal>
+          <div className="exp-profiles">
+            <h3 className="exp-profiles-title">Platforms Where I Practice DSA</h3>
+            <div className="exp-profiles-grid">
+              {codingProfiles.map((p) => (
+                <a
+                  key={p.label}
+                  href={p.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="exp-profile-card"
+                  aria-label={`View ${p.label} profile`}
+                >
+                  <div className="exp-profile-icon">
+                    <i className={p.icon} aria-hidden="true" />
+                  </div>
+                  <span className="exp-profile-label">{p.label}</span>
+                  <i className="fas fa-arrow-right exp-profile-arrow" aria-hidden="true" />
+                </a>
+              ))}
+            </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

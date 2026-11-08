@@ -1,5 +1,9 @@
+import { Suspense, lazy } from 'react';
 import { skillRows } from '../data/portfolioData';
+import Reveal from '../components/Reveal';
 import './Skills.css';
+
+const SkillsScene = lazy(() => import('../components/three/SkillsScene'));
 
 function SkillBadge({ skill }) {
   return (
@@ -17,7 +21,6 @@ function SkillBadge({ skill }) {
 }
 
 function MarqueeRow({ skills, reverse = false }) {
-  /* Duplicate items for seamless loop */
   const items = [...skills, ...skills, ...skills];
   return (
     <div className="sk-marquee-outer" aria-hidden="true">
@@ -35,20 +38,30 @@ export default function Skills() {
     <section className="section skills-section" id="skills">
       <div className="container">
         <div className="section-header-centered">
-          <p className="section-eyebrow reveal">
-            <span className="section-eyebrow-line" />Tech Stack
-          </p>
-          <h2 className="section-title reveal reveal-delay-1">
-            Technologies I <span className="text-gradient">work with</span>
-          </h2>
-          <p className="section-subtitle reveal reveal-delay-2">
-            A focused set of tools I rely on to build fast, scalable, and intelligent products.
-          </p>
+          <Reveal>
+            <p className="section-eyebrow">
+              <span className="section-eyebrow-line" />Tech Stack
+            </p>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <h2 className="section-title">
+              <span className="text-gradient">Technologies</span> I use
+            </h2>
+          </Reveal>
         </div>
+
+        {/* 3D rotating constellation */}
+        <Reveal delay={0.1}>
+          <div className="skills-3d" aria-hidden="true">
+            <Suspense fallback={null}>
+              <SkillsScene />
+            </Suspense>
+          </div>
+        </Reveal>
       </div>
 
-      {/* Marquee rows — outside container for full-bleed */}
-      <div className="sk-marquee-wrapper reveal reveal-delay-3">
+      {/* Marquee rows — full-bleed */}
+      <div className="sk-marquee-wrapper">
         <MarqueeRow skills={skillRows[0]} />
         <MarqueeRow skills={skillRows[1]} reverse />
       </div>

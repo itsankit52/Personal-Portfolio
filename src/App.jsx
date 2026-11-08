@@ -1,63 +1,45 @@
-import { useEffect } from 'react';
+import { Suspense, lazy } from 'react';
 
 import Navbar     from './components/Navbar';
 import Footer     from './components/Footer';
 import BackToTop  from './components/BackToTop';
-import NeuralBg   from './components/NeuralBg';
 
-import Hero       from './sections/Hero';
-import About      from './sections/About';
-import Skills     from './sections/Skills';
-import Projects   from './sections/Projects';
-import Experience from './sections/Experience';
-import Contact    from './sections/Contact';
+/* Hero loads eagerly — below-the-fold sections are code-split */
+import Hero from './sections/Hero';
 
-/* ── Global scroll reveal ─────────────────────────────────── */
-function useScrollReveal() {
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add('visible'); }),
-      { threshold: 0.08 }
-    );
-    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
-}
+/* SceneBackground uses a plain canvas — no R3F, no Suspense required */
+import SceneBackground from './components/three/SceneBackground';
 
-/* ── Back-to-top visibility ───────────────────────────────── */
-function useBackToTop() {
-  useEffect(() => {
-    const btn = document.getElementById('backToTopBtn');
-    if (!btn) return;
-    const onScroll = () => btn.classList.toggle('visible', window.scrollY > 500);
-    window.addEventListener('scroll', onScroll);
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+const About      = lazy(() => import('./sections/About'));
+const Skills     = lazy(() => import('./sections/Skills'));
+const Projects   = lazy(() => import('./sections/Projects'));
+const Experience = lazy(() => import('./sections/Experience'));
+const Contact    = lazy(() => import('./sections/Contact'));
+
+/* Reserve height while lazy sections are loading */
+function LazyFallback({ minHeight = '60vh' }) {
+  return <div aria-hidden="true" style={{ minHeight }} />;
 }
 
 export default function App() {
-  useScrollReveal();
-  useBackToTop();
-
   return (
     <>
-      {/* Ambient neural network background */}
-      <NeuralBg />
+      {/* Global Three.js starfield background */}
+      <SceneBackground />
 
-      {/* Subtle atmospheric glow blobs */}
+      {/* Atmospheric glow blobs */}
       <div aria-hidden="true" className="ambient-blob ambient-blob-1" />
       <div aria-hidden="true" className="ambient-blob ambient-blob-2" />
 
-      {/* App shell */}
       <Navbar />
 
       <main id="main-content">
         <Hero />
-        <About />
-        <Skills />
-        <Projects />
-        <Experience />
-        <Contact />
+        <Suspense fallback={<LazyFallback />}><About /></Suspense>
+        <Suspense fallback={<LazyFallback />}><Skills /></Suspense>
+        <Suspense fallback={<LazyFallback />}><Projects /></Suspense>
+        <Suspense fallback={<LazyFallback />}><Experience /></Suspense>
+        <Suspense fallback={<LazyFallback />}><Contact /></Suspense>
       </main>
 
       <Footer />

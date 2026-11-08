@@ -1,12 +1,12 @@
 import { useState, useEffect } from 'react';
 import { navLinks, meta } from '../data/portfolioData';
-
+import { scrollToSection } from '../hooks/useLenis';
 import './Navbar.css';
 
 export default function Navbar() {
-  const [scrolled,   setScrolled]   = useState(false);
-  const [menuOpen,   setMenuOpen]   = useState(false);
-  const [activeSection, setActive]  = useState('home');
+  const [scrolled, setScrolled]       = useState(false);
+  const [menuOpen, setMenuOpen]       = useState(false);
+  const [activeSection, setActive]    = useState('home');
 
   useEffect(() => {
     const onScroll = () => {
@@ -20,13 +20,14 @@ export default function Navbar() {
       });
     };
     window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   const goto = (e, href) => {
     e.preventDefault();
     setMenuOpen(false);
-    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    scrollToSection(href);
   };
 
   return (
@@ -48,7 +49,6 @@ export default function Navbar() {
                 <a
                   href={link.href}
                   className={`nav-link${activeSection === link.section ? ' nav-link-active' : ''}`}
-                  data-section={link.section}
                   onClick={(e) => goto(e, link.href)}
                 >
                   {link.label}
@@ -84,7 +84,7 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile drawer */}
+      {/* Mobile overlay */}
       {menuOpen && (
         <div
           className="nav-mobile-overlay"

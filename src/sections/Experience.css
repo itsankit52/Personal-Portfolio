@@ -157,3 +157,5 @@
   transition: transform 0.2s, color 0.2s;
 }
 .exp-profile-card:hover .exp-profile-arrow { color: var(--cyan); transform: translateX(3px); }
+
+/* ── Scroll-linked progress line removed (framer-motion not installed) ── */

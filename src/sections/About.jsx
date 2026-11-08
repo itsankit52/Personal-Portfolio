@@ -1,4 +1,6 @@
-import './About.css';
+import Reveal from "../components/Reveal";
+import Tilt from "../components/Tilt";
+import "./About.css";
 
 export default function About() {
   return (
@@ -7,79 +9,108 @@ export default function About() {
         <div className="about-grid">
           {/* Left — text content */}
           <div className="about-content">
-            <p className="section-eyebrow reveal">
-              <span className="section-eyebrow-line" />
-              About Me
-            </p>
-            <h2 className="section-title reveal reveal-delay-1">
-              Crafting solutions at the intersection of{' '}
-              <span className="text-gradient">code & intelligence</span>
-            </h2>
+            <Reveal>
+              <p className="section-eyebrow">
+                <span className="section-eyebrow-line" />
+                About Me
+              </p>
+            </Reveal>
+            <Reveal delay={0.08}>
+              <h2 className="section-title">
+                Crafting solutions at the intersection of{" "}
+                <span className="text-gradient">code &amp; intelligence</span>
+              </h2>
+            </Reveal>
 
-            <div className="about-text reveal reveal-delay-2">
-              <p>
-                Computer Science student at{' '}
-                <strong className="about-highlight">Vidya Vihar Institute of Technology, Purnea</strong>,
-                passionate about crafting efficient and scalable web solutions.
-              </p>
-              <p>
-                I specialise in the MERN stack and enjoy building full-stack applications that
-                solve real problems. With a strong foundation in Data Structures and Algorithms,
-                I approach challenges with both analytical thinking and creative problem-solving.
-              </p>
-              <p>
-                Currently exploring the intersection of web development and AI — building RAG pipelines,
-                integrating LLMs, and creating applications that go beyond traditional CRUD.
-              </p>
-            </div>
+            <Reveal delay={0.16}>
+              <div className="about-text">
+                <p>
+                  Computer Science student{" "}
+                  <strong className="about-highlight">
+                    building modern web applications and exploring new
+                    technologies.
+                  </strong>
+                </p>
+                <p>
+                  I work with technologies like JavaScript, React.js, Node.js,
+                  Express.js, MongoDB, and PostgreSQL to build full-stack
+                  applications. Working on both frontend and backend
+                  development, Writing clean code and creating smooth user
+                  experiences.
+                </p>
+                <p>
+                  I have good foundation in Data Structures and Algorithms and
+                  solving problems that challenge my thinking.
+                </p>
+                <p>
+                  Currently, I'm exploring AI-powered application development,
+                  learning about LLMs, RAG, embeddings, and vector databases.
+                  I'm also working on projects like DocuMind, where I'm bringing
+                  together full-stack development and AI to build practical
+                  solutions.
+                </p>
+              </div>
+            </Reveal>
 
             {/* Quick facts */}
-            <div className="about-facts reveal reveal-delay-3">
-              <div className="about-fact">
-                <i className="fas fa-graduation-cap" aria-hidden="true" />
-                <div>
-                  <span className="fact-label">Education</span>
-                  <span className="fact-value">B.Tech CSE, VVIT Purnea</span>
+            <Reveal delay={0.24}>
+              <div className="about-facts">
+                <div className="about-fact">
+                  <i className="fas fa-graduation-cap" aria-hidden="true" />
+                  <div>
+                    <span className="fact-label">Education</span>
+                    <span className="fact-value">B.Tech CSE, VVIT Purnea</span>
+                  </div>
+                </div>
+                <div className="about-fact">
+                  <i className="fas fa-map-marker-alt" aria-hidden="true" />
+                  <div>
+                    <span className="fact-label">Location</span>
+                    <span className="fact-value">Purnea, Bihar, India</span>
+                  </div>
                 </div>
               </div>
-              <div className="about-fact">
-                <i className="fas fa-map-marker-alt" aria-hidden="true" />
-                <div>
-                  <span className="fact-label">Location</span>
-                  <span className="fact-value">Purnea, Bihar, India</span>
-                </div>
-              </div>
-              <div className="about-fact">
-                <i className="fas fa-briefcase" aria-hidden="true" />
-                <div>
-                  <span className="fact-label">Focus</span>
-                  <span className="fact-value">Full Stack &amp; AI Engineering</span>
-                </div>
-              </div>
-            </div>
+            </Reveal>
           </div>
 
-          {/* Right — visual card */}
-          <div className="about-visual-col reveal reveal-delay-2">
-            <div className="about-card">
-              {/* Profile image */}
-              <div className="about-img-wrapper">
-                <img src="/Logo_AT.png" alt="Ankit Thakur — profile" loading="lazy" />
-              </div>
+          {/* Right — 3D tilt visual card */}
+          <div className="about-visual-col">
+            <Reveal delay={0.2}>
+              <Tilt max={9}>
+                <div className="about-card">
+                  {/* Profile image */}
+                  <div className="about-img-wrapper">
+                    <img
+                      src="/Logo_AT.png"
+                      alt="Ankit Thakur — profile"
+                      loading="lazy"
+                    />
+                  </div>
 
-              {/* Status badge */}
-              <div className="about-status">
-                <span className="about-status-dot" aria-hidden="true" />
-                <span>Open to opportunities</span>
-              </div>
+                  {/* Status badge */}
+                  <div className="about-status">
+                    <span className="about-status-dot" aria-hidden="true" />
+                    <span>Open to Work & Collaborate</span>
+                  </div>
 
-              {/* Tech pills */}
-              <div className="about-pills">
-                {['React', 'Node.js', 'AI/RAG', 'MongoDB', 'PostgreSQL'].map((t) => (
-                  <span key={t} className="about-pill">{t}</span>
-                ))}
-              </div>
-            </div>
+                  {/* Tech pills */}
+                  <div className="about-pills">
+                    {[
+                      "React",
+                      "Node.js",
+                      "Express.js",
+                      "AI/RAG",
+                      "MongoDB",
+                      "PostgreSQL",
+                    ].map((t) => (
+                      <span key={t} className="about-pill">
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </Tilt>
+            </Reveal>
           </div>
         </div>
       </div>
