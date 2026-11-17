@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { contactInfo, contactSocials, meta } from '../data/portfolioData';
-import { sendContactEmail, isEmailjsConfigured } from '../lib/emailjs';
+import { sendContactEmail, isEmailjsConfigured, loadEmailjs } from '../lib/emailjs';
 import Reveal from '../components/Reveal';
 import './Contact.css';
 
@@ -115,6 +115,7 @@ export default function Contact() {
           {/* Right — form */}
           <Reveal delay={0.16}>
             <form className="contact-form" ref={formRef} onSubmit={handleSubmit}
+              onFocus={isEmailjsConfigured ? loadEmailjs : undefined}
               noValidate aria-label="Contact form">
               <div className="cf-group">
                 <input id="cf-name" name="name" type="text" required placeholder=" " autoComplete="name" />

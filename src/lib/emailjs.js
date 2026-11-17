@@ -23,6 +23,28 @@ export const isEmailjsConfigured = Boolean(
   emailjsConfig.serviceId && emailjsConfig.templateId && emailjsConfig.publicKey
 );
 
+const EMAILJS_CDN = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js';
+let emailjsPromise = null;
+
+/**
+ * Load the EmailJS SDK on demand (first form interaction) instead of
+ * render-blocking it in index.html. Resolves to window.emailjs or null.
+ */
+export function loadEmailjs() {
+  if (typeof window.emailjs !== 'undefined') return Promise.resolve(window.emailjs);
+  if (!emailjsPromise) {
+    emailjsPromise = new Promise((resolve) => {
+      const s = document.createElement('script');
+      s.src = EMAILJS_CDN;
+      s.async = true;
+      s.onload  = () => resolve(window.emailjs ?? null);
+      s.onerror = () => { emailjsPromise = null; s.remove(); resolve(null); };
+      document.head.appendChild(s);
+    });
+  }
+  return emailjsPromise;
+}
+
 /**
  * Send a contact message.
  * Uses window.emailjs (CDN) when configured, otherwise opens mailto.
@@ -31,6 +53,7 @@ export const isEmailjsConfigured = Boolean(
  * @returns {Promise}
  */
 export async function sendContactEmail(params) {
+  if (isEmailjsConfigured) await loadEmailjs();
   if (isEmailjsConfigured && typeof window.emailjs !== 'undefined') {
     // Initialize on first use
     window.emailjs.init({ publicKey: emailjsConfig.publicKey });

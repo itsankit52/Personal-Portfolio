@@ -36,7 +36,7 @@ function FeaturedCard({ project, onOpen }) {
   return (
     <Reveal>
       <Tilt max={3}>
-        <article
+        <div
           className="proj-card proj-featured proj-clickable"
           style={{ '--card-accent': project.accentColor }}
           onClick={() => onOpen(project)}
@@ -87,7 +87,7 @@ function FeaturedCard({ project, onOpen }) {
               </div>
             </div>
           </div>
-        </article>
+        </div>
       </Tilt>
     </Reveal>
   );
@@ -98,7 +98,7 @@ function ProjectCard({ project, delay, onOpen }) {
   return (
     <Reveal delay={delay * 0.06}>
       <Tilt max={7}>
-        <article
+        <div
           className="proj-card proj-regular proj-clickable"
           style={{ '--card-accent': project.accentColor }}
           onClick={() => onOpen(project)}
@@ -128,7 +128,7 @@ function ProjectCard({ project, delay, onOpen }) {
               <i className="fas fa-arrow-right" aria-hidden="true" /> View Details
             </span>
           </div>
-        </article>
+        </div>
       </Tilt>
     </Reveal>
   );

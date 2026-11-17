@@ -81,9 +81,14 @@ export default function About() {
                   {/* Profile image */}
                   <div className="about-img-wrapper">
                     <img
-                      src="/Logo_AT.png"
+                      src="/profile-280.webp"
+                      srcSet="/profile-140.webp 140w, /profile-280.webp 280w, /profile-420.webp 420w"
+                      sizes="140px"
+                      width="140"
+                      height="140"
                       alt="Ankit Thakur — profile"
                       loading="lazy"
+                      decoding="async"
                     />
                   </div>
 

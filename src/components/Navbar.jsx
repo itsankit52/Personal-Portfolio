@@ -9,19 +9,25 @@ export default function Navbar() {
   const [activeSection, setActive]    = useState('home');
 
   useEffect(() => {
-    const onScroll = () => {
+    let frame = 0;
+    /* Layout reads batched to at most once per frame (scroll fires far more often) */
+    const update = () => {
+      frame = 0;
       setScrolled(window.scrollY > 40);
-      const sections = document.querySelectorAll('section[id]');
       const y = window.scrollY + 120;
-      sections.forEach((s) => {
-        if (y >= s.offsetTop && y < s.offsetTop + s.offsetHeight) {
-          setActive(s.id);
-        }
+      let current = null;
+      document.querySelectorAll('section[id]').forEach((s) => {
+        if (y >= s.offsetTop && y < s.offsetTop + s.offsetHeight) current = s.id;
       });
+      if (current) setActive(current);
     };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
     window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener('scroll', onScroll);
+    update();
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
   }, []);
 
   const goto = (e, href) => {

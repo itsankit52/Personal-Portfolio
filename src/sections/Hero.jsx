@@ -1,10 +1,12 @@
 import { useState, useEffect, useRef, Suspense, lazy } from 'react';
 import { heroRoles, heroSocials, meta } from '../data/portfolioData';
 import { scrollToSection } from '../hooks/useLenis';
+import { useDeferredMount } from '../hooks/useDeferredMount';
 import './Hero.css';
 
 /* Load the Three.js canvas only after mount (it needs the DOM) */
-const HeroOrb = lazy(() => import('../components/three/HeroOrb'));
+const loadHeroOrb = () => import('../components/three/HeroOrb');
+const HeroOrb = lazy(loadHeroOrb);
 
 /* ── Typewriter ─────────────────────────────────────────────── */
 function useTypewriter(words) {
@@ -45,9 +47,20 @@ function useTypewriter(words) {
   return display;
 }
 
+/* Isolated so each typed character re-renders only this span, not the whole Hero */
+function TypedRole() {
+  const role = useTypewriter(heroRoles);
+  return <span className="hero-role-text">{role}</span>;
+}
+
+/* Static decorative grid — built once at module load */
+const GRID_CELLS = Array.from({ length: 25 }, (_, i) => (
+  <div key={i} className="hero-grid-cell" style={{ animationDelay: `${(i * 0.12) % 3}s` }} />
+));
+
 /* ── Main Hero ──────────────────────────────────────────────── */
 export default function Hero() {
-  const role = useTypewriter(heroRoles);
+  const show3D = useDeferredMount({ load: loadHeroOrb });
 
   const goto = (e, href) => {
     e.preventDefault();
@@ -58,16 +71,16 @@ export default function Hero() {
     <section className="hero" id="home" aria-label="Introduction">
       {/* 3D AI orb backdrop — pure Three.js, no R3F */}
       <div className="hero-3d" aria-hidden="true">
-        <Suspense fallback={null}>
-          <HeroOrb />
-        </Suspense>
+        {show3D && (
+          <Suspense fallback={null}>
+            <HeroOrb />
+          </Suspense>
+        )}
       </div>
 
       {/* AI grid decoration */}
       <div className="hero-grid-visual" aria-hidden="true">
-        {Array.from({ length: 25 }).map((_, i) => (
-          <div key={i} className="hero-grid-cell" style={{ animationDelay: `${(i * 0.12) % 3}s` }} />
-        ))}
+        {GRID_CELLS}
       </div>
 
       <div className="container hero-inner">
@@ -90,7 +103,7 @@ export default function Hero() {
 
         {/* Typewriter role */}
         <div className="hero-role hero-anim hero-anim-3" aria-live="polite">
-          <span className="hero-role-text">{role}</span>
+          <TypedRole />
           <span className="hero-cursor" aria-hidden="true">|</span>
         </div>
 
