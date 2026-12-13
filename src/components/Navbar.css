@@ -36,27 +36,18 @@
 .nav-logo {
   display: flex;
   align-items: center;
-  gap: 0.15rem;
-  font-family: var(--font-display);
-  font-size: 1.15rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
   flex-shrink: 0;
+  line-height: 0;          /* collapse inline-block gap */
 }
-.nav-logo-bracket { color: var(--cyan); font-weight: 400; opacity: 0.7; }
-.nav-logo-name    { background: var(--grad-accent); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-.nav-logo-dot {
-  width: 7px; height: 7px; border-radius: 50%;
-  background: var(--cyan);
-  box-shadow: 0 0 8px var(--cyan);
-  margin-left: 3px;
-  animation: logoDotPulse 2.5s ease-in-out infinite;
+.nav-logo-img {
+  display: block;
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+  /* Keep the metallic logo crisp; no brightness filter — render as-is */
+  transition: opacity 0.2s var(--ease);
 }
-@keyframes logoDotPulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50%       { opacity: 0.5; transform: scale(0.75); }
-}
+.nav-logo:hover .nav-logo-img { opacity: 0.85; }
 
 /* Desktop links */
 .nav-links {
@@ -122,6 +113,7 @@
   z-index: 799;
   background: rgba(8, 11, 20, 0.6);
   backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px); /* Safari < 18 */
 }
 
 /* Responsive */

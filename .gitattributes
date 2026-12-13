@@ -1,0 +1,14 @@
+# Enforce LF line endings for all text files in this repository.
+# The project deploys to Netlify (Linux). Consistent LF endings prevent
+# spurious diff noise on Windows and silence git's CRLF warnings.
+
+* text=auto eol=lf
+
+# Binary files — never touch line endings
+*.ico  binary
+*.webp binary
+*.woff2 binary
+*.pdf  binary
+*.png  binary
+*.jpg  binary
+*.jpeg binary

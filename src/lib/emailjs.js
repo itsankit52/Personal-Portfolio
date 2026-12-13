@@ -26,6 +26,22 @@ export const isEmailjsConfigured = Boolean(
 const EMAILJS_CDN = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js';
 let emailjsPromise = null;
 
+/* Trusted Types: the CSP enforces `require-trusted-types-for 'script'`, so a
+   plain string can't be assigned to script.src. This policy permits exactly
+   the pinned EmailJS URL and nothing else. Browsers without Trusted Types
+   (or without the CSP) get the plain string. */
+let ttPolicy = null;
+function trustedEmailjsUrl() {
+  if (!window.trustedTypes?.createPolicy) return EMAILJS_CDN;
+  ttPolicy ??= window.trustedTypes.createPolicy('emailjs-loader', {
+    createScriptURL: (url) => {
+      if (url !== EMAILJS_CDN) throw new TypeError(`Blocked script URL: ${url}`);
+      return url;
+    },
+  });
+  return ttPolicy.createScriptURL(EMAILJS_CDN);
+}
+
 /**
  * Load the EmailJS SDK on demand (first form interaction) instead of
  * render-blocking it in index.html. Resolves to window.emailjs or null.
@@ -35,7 +51,7 @@ export function loadEmailjs() {
   if (!emailjsPromise) {
     emailjsPromise = new Promise((resolve) => {
       const s = document.createElement('script');
-      s.src = EMAILJS_CDN;
+      s.src = trustedEmailjsUrl();
       s.async = true;
       s.onload  = () => resolve(window.emailjs ?? null);
       s.onerror = () => { emailjsPromise = null; s.remove(); resolve(null); };

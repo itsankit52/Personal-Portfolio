@@ -25,29 +25,31 @@ export default function About() {
             <Reveal delay={0.16}>
               <div className="about-text">
                 <p>
-                  Computer Science student{" "}
+                  I&rsquo;m a Full Stack Developer{" "}
                   <strong className="about-highlight">
-                    building modern web applications and exploring new
-                    technologies.
+                    building web applications and AI-powered products that solve
+                    real problems.
                   </strong>
                 </p>
                 <p>
-                  I work with technologies like JavaScript, React.js, Node.js,
-                  Express.js, MongoDB, and PostgreSQL to build full-stack
-                  applications. Working on both frontend and backend
-                  development, Writing clean code and creating smooth user
-                  experiences.
+                  My work spans both ends of the stack — React and TypeScript on
+                  the frontend, Node.js and Express on the backend, and
+                  PostgreSQL or MongoDB depending on what the data model calls
+                  for. I care about writing clean, maintainable code and building
+                  interfaces that feel natural to use.
                 </p>
                 <p>
-                  I have good foundation in Data Structures and Algorithms and
-                  solving problems that challenge my thinking.
+                  I have a solid foundation in Data Structures and Algorithms,
+                  which helps me think through problems carefully before writing
+                  a single line of code.
                 </p>
                 <p>
-                  Currently, I'm exploring AI-powered application development,
-                  learning about LLMs, RAG, embeddings, and vector databases.
-                  I'm also working on projects like DocuMind, where I'm bringing
-                  together full-stack development and AI to build practical
-                  solutions.
+                  Lately I&rsquo;ve been going deep on AI application
+                  development — working with LLMs, RAG pipelines, embeddings,
+                  and vector databases like Qdrant. DocuMind, my multi-tenant
+                  document Q&amp;A platform, came out of that exploration and
+                  taught me a lot about building production-grade AI features
+                  responsibly.
                 </p>
               </div>
             </Reveal>
@@ -86,7 +88,7 @@ export default function About() {
                       sizes="140px"
                       width="140"
                       height="140"
-                      alt="Ankit Thakur — profile"
+                      alt="Ankit Thakur — Full Stack Developer"
                       loading="lazy"
                       decoding="async"
                     />

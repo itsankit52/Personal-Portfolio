@@ -3,47 +3,174 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="description" content="Ankit Thakur — Full Stack Developer and AI Engineer building scalable web applications and intelligent solutions." />
+
+    <!-- ═══════════════════════════════════════════════════════════
+         PRIMARY META
+         ═══════════════════════════════════════════════════════════ -->
+    <title>Ankit Thakur | Full Stack Developer</title>
+
+    <meta name="description"
+          content="Ankit Thakur is a Full Stack Developer building modern web applications and AI-powered products using JavaScript, React, Node.js, PostgreSQL and modern technologies." />
+
+    <meta name="keywords"
+          content="Ankit Thakur, Full Stack Developer, React Developer, Node.js, JavaScript, PostgreSQL, MongoDB, REST APIs, Web Development, India" />
+
+    <meta name="author"      content="Ankit Thakur" />
+    <meta name="robots"      content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <meta name="theme-color" content="#080B14" />
 
-    <!-- Open Graph -->
+    <!-- Canonical — single authoritative URL; update href if you move to a custom domain -->
+    <link rel="canonical" href="https://ankit5.netlify.app/" />
+
+    <!-- ═══════════════════════════════════════════════════════════
+         OPEN GRAPH  (Facebook · LinkedIn · WhatsApp · Discord …)
+         ═══════════════════════════════════════════════════════════ -->
     <meta property="og:type"        content="website" />
-    <meta property="og:title"       content="Ankit Thakur | Full Stack Developer & AI Engineer" />
-    <meta property="og:description" content="Building intelligent digital experiences with React, Node.js, and AI." />
-    <meta property="og:image"       content="/Logo_AT.png" />
+    <meta property="og:site_name"   content="Ankit Thakur — Portfolio" />
+    <meta property="og:title"       content="Ankit Thakur | Full Stack Developer" />
+    <meta property="og:description" content="Full Stack Developer building modern web applications and AI-powered products — React, Node.js, PostgreSQL, and more." />
+    <meta property="og:url"         content="https://ankit5.netlify.app/" />
+    <meta property="og:image"       content="https://ankit5.netlify.app/og-image.webp" />
+    <meta property="og:image:width"  content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt"    content="Ankit Thakur — Full Stack Developer" />
+    <meta property="og:locale"      content="en_IN" />
 
-    <title>Ankit Thakur | Full Stack Developer &amp; AI Engineer</title>
+    <!-- ═══════════════════════════════════════════════════════════
+         TWITTER CARD  (X / Twitter)
+         ═══════════════════════════════════════════════════════════ -->
+    <meta name="twitter:card"        content="summary_large_image" />
+    <meta name="twitter:site"        content="@ANKITTH90647858" />
+    <meta name="twitter:creator"     content="@ANKITTH90647858" />
+    <meta name="twitter:title"       content="Ankit Thakur | Full Stack Developer" />
+    <meta name="twitter:description" content="Full Stack Developer building modern web applications and AI-powered products — React, Node.js, PostgreSQL, and more." />
+    <meta name="twitter:image"       content="https://ankit5.netlify.app/og-image.webp" />
+    <meta name="twitter:image:alt"   content="Ankit Thakur — Full Stack Developer" />
 
-    <!-- Fonts — self-hosted Google Fonts (Latin variable woff2), no third-party render-blocking CSS -->
+    <!-- ═══════════════════════════════════════════════════════════
+         STRUCTURED DATA — JSON-LD
+         Three interlocking schemas:
+           1. Person       — who Ankit is, verified social profiles
+           2. WebSite      — the portfolio site with sitelinks search box hint
+           3. ProfilePage  — this page as a profile document about the Person
+         ═══════════════════════════════════════════════════════════ -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://ankit5.netlify.app/#person",
+          "name": "Ankit Thakur",
+          "givenName": "Ankit",
+          "familyName": "Thakur",
+          "jobTitle": "Full Stack Developer",
+          "description": "Full Stack Developer building modern web applications and AI-powered products using JavaScript, React, Node.js, PostgreSQL, and modern web technologies.",
+          "url": "https://ankit5.netlify.app/",
+          "image": {
+            "@type": "ImageObject",
+            "url": "https://ankit5.netlify.app/profile.webp",
+            "width": 489,
+            "height": 510
+          },
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Purnea",
+            "addressRegion": "Bihar",
+            "addressCountry": "IN"
+          },
+          "affiliation": {
+            "@type": "EducationalOrganization",
+            "name": "Vidya Vihar Institute of Technology",
+            "alternateName": "VVIT Purnea",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Purnea",
+              "addressRegion": "Bihar",
+              "addressCountry": "IN"
+            }
+          },
+          "knowsAbout": [
+            "JavaScript",
+            "TypeScript",
+            "React.js",
+            "Node.js",
+            "Express.js",
+            "PostgreSQL",
+            "MongoDB",
+            "REST APIs",
+            "Docker",
+            "Retrieval-Augmented Generation",
+            "Vector Databases",
+            "Full Stack Web Development"
+          ],
+          "sameAs": [
+            "https://github.com/itsankit52",
+            "https://www.linkedin.com/in/ankit-thakur-b75783310",
+            "https://leetcode.com/u/ankit_52/",
+            "https://x.com/ANKITTH90647858"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://ankit5.netlify.app/#website",
+          "name": "Ankit Thakur — Portfolio",
+          "url": "https://ankit5.netlify.app/",
+          "description": "Official portfolio of Ankit Thakur, Full Stack Developer.",
+          "inLanguage": "en-IN",
+          "author": {
+            "@id": "https://ankit5.netlify.app/#person"
+          }
+        },
+        {
+          "@type": "ProfilePage",
+          "@id": "https://ankit5.netlify.app/#profilepage",
+          "name": "Ankit Thakur | Full Stack Developer",
+          "url": "https://ankit5.netlify.app/",
+          "description": "Professional portfolio and profile page of Ankit Thakur.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://ankit5.netlify.app/#website"
+          },
+          "about": {
+            "@id": "https://ankit5.netlify.app/#person"
+          },
+          "mainEntity": {
+            "@id": "https://ankit5.netlify.app/#person"
+          }
+        }
+      ]
+    }
+    </script>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         FONTS  — self-hosted, no third-party render-blocking CSS
+         ═══════════════════════════════════════════════════════════ -->
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <style>
-      @font-face {
-        font-family: 'Inter';
-        font-style: normal;
-        font-weight: 300 700;
-        font-display: swap;
-        src: url(/fonts/inter-latin.woff2) format('woff2');
-        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-      }
-      @font-face {
-        font-family: 'Space Grotesk';
-        font-style: normal;
-        font-weight: 500 700;
-        font-display: swap;
-        src: url(/fonts/space-grotesk-latin.woff2) format('woff2');
-        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-      }
-    </style>
 
-    <!-- Icons — decorative only, so loaded at low priority without blocking first paint -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'" />
-    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" /></noscript>
+    <!-- ═══════════════════════════════════════════════════════════
+         ICONS  — deferred; media toggled to "all" by main.jsx
+         ═══════════════════════════════════════════════════════════ -->
+    <link id="fa-css" rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+          media="print" />
+    <noscript>
+      <link rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    </noscript>
 
-    <!-- No favicon asset yet: empty data URI stops the /favicon.ico 404 console error -->
-    <link rel="icon" href="data:," />
+    <!-- ═══════════════════════════════════════════════════════════
+         FAVICON  — AT metallic logo
+         SVG  : modern browsers (Chrome 80+, Firefox 41+, Safari 15.4+)
+         ICO  : legacy browsers (16/32/48 px raster frames)
+         192px: Android home-screen / apple-touch-icon
+         ═══════════════════════════════════════════════════════════ -->
+    <link rel="icon"           href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/favicon-192.png" sizes="192x192" />
 
-    <!-- EmailJS is loaded on demand by src/lib/emailjs.js when the contact form is used -->
+    <!-- EmailJS loaded on demand by src/lib/emailjs.js -->
   </head>
   <body>
     <div id="root"></div>

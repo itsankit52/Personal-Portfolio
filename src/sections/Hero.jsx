@@ -109,7 +109,9 @@ export default function Hero() {
 
         {/* Description */}
         <p className="hero-description hero-anim hero-anim-4">
-          Building for the web, exploring AI, and turning ideas into meaningful digital experiences.
+          I build full-stack web applications and AI-powered products — DocuMind,
+          AcadIn, Orbit.ai — using React, Node.js, PostgreSQL, and modern web technologies.
+          Open to opportunities.
         </p>
 
         {/* CTAs */}

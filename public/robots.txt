@@ -1,0 +1,12 @@
+# robots.txt — https://ankit5.netlify.app/
+# https://www.robotstxt.org/robotstxt.html
+
+# Allow all well-behaved crawlers to index the full site
+User-agent: *
+Allow: /
+
+# Explicitly disallow nothing — the entire site is public and indexable
+# Disallow:
+
+# Point crawlers to the sitemap
+Sitemap: https://ankit5.netlify.app/sitemap.xml

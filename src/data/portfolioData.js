@@ -5,9 +5,9 @@
 
 export const meta = {
   name: 'Ankit Thakur',
-  title: 'Ankit Thakur | Full Stack Developer & AI Engineer',
+  title: 'Ankit Thakur | Full Stack Developer',
   description:
-    'Full Stack Developer and CSE student building scalable web applications and AI-powered solutions.',
+    'Full Stack Developer building modern web applications and AI-powered products using JavaScript, React, Node.js, PostgreSQL and modern technologies.',
   email: 'ankitthakur960ak@gmail.com',
   phone: '+91 9608103697',
   location: 'Purnea, Bihar, India',
@@ -29,6 +29,7 @@ export const navLinks = [
 /* ── Hero ───────────────────────────────────────────────────── */
 export const heroRoles = [
   'Full Stack Developer',
+  'AI Engineer',
   'Problem Solver',
 ];
 

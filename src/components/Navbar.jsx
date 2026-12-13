@@ -40,11 +40,17 @@ export default function Navbar() {
     <header className={`nav-root${scrolled ? ' nav-scrolled' : ''}`} role="banner">
       <div className="container nav-inner">
         {/* Logo */}
-        <a href="#home" className="nav-logo" onClick={(e) => goto(e, '#home')} aria-label="Go to top">
-          <span className="nav-logo-bracket">&lt;</span>
-          <span className="nav-logo-name">AT</span>
-          <span className="nav-logo-bracket">/&gt;</span>
-          <span className="nav-logo-dot" aria-hidden="true" />
+        <a href="#home" className="nav-logo" onClick={(e) => goto(e, '#home')} aria-label="Ankit Thakur — go to top">
+          <img
+            src="/logo-at.webp"
+            srcSet="/logo-at.webp 1x, /logo-at-2x.webp 2x"
+            alt="AT — Ankit Thakur logo"
+            width="53"
+            height="36"
+            className="nav-logo-img"
+            loading="eager"
+            decoding="async"
+          />
         </a>
 
         {/* Desktop links */}

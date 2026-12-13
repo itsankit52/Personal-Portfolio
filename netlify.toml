@@ -2,26 +2,114 @@
   command = "npm run build"
   publish = "dist"
 
-# Vite emits content-hashed filenames under /assets — safe to cache forever.
+# ── Immutable hashed assets (Vite content-fingerprinted) ─────────────────────
 [[headers]]
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
-# Self-hosted fonts never change in place (rename the file to update).
+# ── Self-hosted fonts ────────────────────────────────────────────────────────
 [[headers]]
   for = "/fonts/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
-# Un-hashed static images: cache for a week, revalidate after.
+# ── Profile images — versioned by filename; cache 1 week ────────────────────
 [[headers]]
-  for = "/*.webp"
+  for = "/profile.webp"
   [headers.values]
     Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
 
 [[headers]]
+  for = "/profile-*.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+# ── OG / social preview image — cache 1 week, revalidate after ──────────────
+[[headers]]
+  for = "/og-image.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+# ── AT logo for Navbar/Footer — cache 1 week ────────────────────────────────
+[[headers]]
+  for = "/logo-at.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/logo-at-2x.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+# ── Favicon files ────────────────────────────────────────────────────────────
+[[headers]]
+  for = "/favicon.svg"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/favicon.ico"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/favicon-192.png"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+# ── robots.txt — short cache so changes propagate quickly ───────────────────
+[[headers]]
+  for = "/robots.txt"
+  [headers.values]
+    Content-Type  = "text/plain; charset=utf-8"
+    Cache-Control = "public, max-age=86400"
+
+# ── sitemap.xml — short cache so Google picks up changes quickly ─────────────
+[[headers]]
+  for = "/sitemap.xml"
+  [headers.values]
+    Content-Type  = "application/xml; charset=utf-8"
+    Cache-Control = "public, max-age=86400"
+
+# ── Résumé PDF — allow inline viewing in browser ────────────────────────────
+[[headers]]
+  for = "/Ankit_Resume.pdf"
+  [headers.values]
+    Cache-Control        = "public, max-age=604800"
+    Content-Disposition  = "inline"
+
+# ── Global security headers for every response ──────────────────────────────
+[[headers]]
   for = "/*"
   [headers.values]
     X-Content-Type-Options = "nosniff"
-    Referrer-Policy = "strict-origin-when-cross-origin"
+    Referrer-Policy        = "strict-origin-when-cross-origin"
+    Strict-Transport-Security = "max-age=31536000"
+
+# ── Document-level security headers (SPA root + index.html) ─────────────────
+#
+# CSP allowlist — exactly what the app loads (verified):
+#   script  — own bundle + pinned EmailJS CDN file
+#   style   — own CSS + Font Awesome stylesheet
+#   font    — self-hosted fonts + Font Awesome webfonts
+#   img     — own images (including og-image.webp), data: favicon,
+#              devicon SVGs
+#   connect — EmailJS API
+# Trusted Types: only the "emailjs-loader" policy may create script URLs.
+
+[[headers]]
+  for = "/"
+  [headers.values]
+    Content-Security-Policy   = "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js; style-src 'self' https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css; font-src 'self' https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/; img-src 'self' data: https://cdn.jsdelivr.net/gh/devicons/; connect-src 'self' https://api.emailjs.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types emailjs-loader"
+    X-Frame-Options           = "DENY"
+    Cross-Origin-Opener-Policy = "same-origin"
+    Permissions-Policy        = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Content-Security-Policy   = "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js; style-src 'self' https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css; font-src 'self' https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/; img-src 'self' data: https://cdn.jsdelivr.net/gh/devicons/; connect-src 'self' https://api.emailjs.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types emailjs-loader"
+    X-Frame-Options           = "DENY"
+    Cross-Origin-Opener-Policy = "same-origin"
+    Permissions-Policy        = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"

@@ -22,11 +22,17 @@
 .footer-logo {
   display: inline-flex;
   align-items: center;
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 700;
   margin-bottom: 0.6rem;
+  line-height: 0;
 }
+.footer-logo-img {
+  display: block;
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+  transition: opacity 0.2s;
+}
+.footer-logo:hover .footer-logo-img { opacity: 0.85; }
 .footer-logo-bracket { color: var(--cyan); font-weight: 400; opacity: 0.7; }
 .footer-logo-name    { background: var(--grad-accent); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 .footer-tagline      { font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; }
